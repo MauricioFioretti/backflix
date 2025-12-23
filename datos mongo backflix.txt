@@ -1,0 +1,4 @@
+usuario: mauriciofioretti
+contra: mauri1234
+
+url: mongodb+srv://mauriciofioretti:mauri1234@backflix.lftlvxz.mongodb.net/

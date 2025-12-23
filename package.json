@@ -1,0 +1,42 @@
+{
+  "name": "backflix",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "__scriptsComentarioSassAndNodemon__": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sass-watch": "sass --no-source-map --watch src/sass/styles.scss src/public/css/styles.css",
+    "nodemon-watch": "nodemon ./src/app.js",
+    "start": "npm-run-all --parallel sass-watch nodemon-watch",
+    "crear": "node ./src/functionTest/functionFileJSON.js"
+  },
+  "__scriptsComentarioGithubTutor__": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon ./src/app.js",
+    "crear": "node ./src/functionTest/functionFileJSON.js"
+  },
+  "__scriptsComentarioRailway__": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node ./src/app.js",
+    "dev": "nodemon ./src/app.js",
+    "crear": "node ./src/functionTest/functionFileJSON.js"
+  },
+  "scripts": {
+    "start": "nodemon ./src/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "compression": "^1.7.4",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-handlebars": "^7.1.3",
+    "handlebars": "^4.7.8",
+    "mongoose": "^8.5.0",
+    "mongoose-paginate-v2": "^1.8.2",
+    "socket.io": "^4.7.5"
+  }
+}

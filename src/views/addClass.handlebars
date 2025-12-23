@@ -1,0 +1,51 @@
+<div>
+    <h1>Agregar una clase a la base de datos</h1>
+</div>
+
+<div>
+    <form action="/addClass" method="post">
+        <p>
+            <label for="">Nombre de la clase: </label>
+            <input type="text" name="nameClass" required>
+        </p>
+
+        <p>
+            <label for="">Número de clase: </label>
+            <input type='text' name="numberClass" required>
+        </p>
+
+        <p>
+            <label for="">Iframe para insertar: </label>
+            <input type='text' name="iframe" required>
+        </p>
+
+        <p>
+            <label for="">Link Clase: </label>
+            <input type="text" name="linkClase" required>
+        </p>
+
+        <p>
+            <label for="">Link Powerpoint: </label>
+            <input type="text" name="linkPower" required>
+        </p>
+
+        <p>
+            <label for="category">Categoría: </label>
+            <select name="category" class="btn btn-secondary" name="category">
+                <option value="desarrollo">Desarrollo</option>
+                <option value="javascript">JavaScript</option>
+                <option value="react">React</option>
+                <option value="backend">Backend</option>
+            </select>
+        </p>
+
+        <p>
+            <label for=""> Link chat durante la clase: </label>
+            <input type='text' name="chatVivo">
+        </p>
+
+        <p>
+            <input type="submit" class="btn btn-success" value="Enviar">
+        </p>
+    </form>
+</div>

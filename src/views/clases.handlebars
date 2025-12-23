@@ -1,0 +1,145 @@
+<h1>Clases de Backend</h1>
+
+<nav aria-label="...">
+    {{!-- <h1>Clases de Backend</h1> --}}
+    <img src="/css/img/BACKFLIX-12-7-2024.png" width="150px">
+    <ul class="pagination">
+        {{#if hasPrevPage}}
+            <form action="{{prevPageLink}}" method="get" class="prevPageForm">
+                <input type="hidden" name="page" value={{prevPage}}>
+                <input type="submit" class="page-link" value="Anterior">
+            </form>
+        {{/if}}
+
+        {{#each array}}
+            <li class="page-item">
+                <a class="page-link" href="?page={{this}}">{{this}}</a>
+            </li>
+        {{/each}}
+
+        {{#if hasNextPage}}
+            <form action="{{prevPageLink}}" method="get" class="prevPageForm">
+                <input type="hidden" name="page" value={{nextPage}}>
+                <input type="submit" class="page-link" value="Siguiente">
+            </form>
+        {{/if}}
+    </ul>
+</nav>
+
+<div class="products">
+    {{#each clases}}
+    <div class="class-container">
+
+        <div class="class-title">
+            <a href="{{this.linkClase}}" target="_blank" class="linkVideo">Link a video de clase</a>
+
+            <h2>{{this.nameClass}}</h2>
+
+            <a href="{{this.linkPowerLimpio}}" target="_blank" class="linkPower">Link a powerpoint de clase</a>
+        </div>
+
+        <div class="class-content">
+            <div class="video-section">
+                {{{this.iframe}}}
+            </div>
+            <div class="powerpoint-section">
+                {{{this.linkPower}}}
+            </div>
+        </div>
+
+        <div class="class-content-notes">
+            <div class="notes-section">
+                <div class="notes-container">
+                    <h3>Temas que trata el video</h3>
+
+                    <div class="div-notes-section" id="description-{{this.nameClass}}">
+                        {{#each this.descriptionClase}}
+                        {{this.message}}<br>
+                        {{/each}}
+                    </div>
+
+                    <footer>
+                        <input type="text" placeholder="Tema" id="temaInput-{{this.nameClass}}">
+                        <button data-id="{{this.nameClass}}" class="btnTema btn btn-success">Publicar</button>
+                    </footer>
+
+                </div>
+
+                <div class="notes-container">
+                    <h3>Apuntes del video</h3>
+
+                    <div class="div-notes-section" id="messages-{{this.nameClass}}">
+                        {{#each this.messagesApuntes}}
+                        {{this.message}}<br>
+                        {{/each}}
+                    </div>
+
+                    <footer>
+                        <input type="text" placeholder="Apuntar" id="apunteInput-{{this.nameClass}}">
+                        <button data-id="{{this.nameClass}}" class="btnApunte btn btn-success">Publicar</button>
+                    </footer>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.btnTema').forEach(button => {
+            button.addEventListener('click', () => {
+                const classId = button.getAttribute('data-id')
+                const descriptionDiv = document.getElementById(`description-${classId}`)
+                const temaInput = document.getElementById(`temaInput-${classId}`)
+                const newTema = temaInput.value
+
+                fetch('/guardar_tema', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ classId, tema: newTema }),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            descriptionDiv.innerHTML += `${newTema}<br>`
+                            temaInput.value = ''
+                        } else {
+                            console.error('Error:', data.message)
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error)
+                    })
+            })
+        })
+
+        document.querySelectorAll('.btnApunte').forEach(button => {
+            button.addEventListener('click', () => {
+                const classId = button.getAttribute('data-id')
+                const messagesDiv = document.getElementById(`messages-${classId}`)
+                const apunteInput = document.getElementById(`apunteInput-${classId}`)
+                const newApunte = apunteInput.value
+
+                fetch('/guardar_apunte', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ classId, apunte: newApunte }),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            messagesDiv.innerHTML += `${newApunte}<br>`
+                            apunteInput.value = ''
+                        } else {
+                            console.error('Error:', data.message)
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error)
+                    })
+            })
+        })
+    })
+</script>
